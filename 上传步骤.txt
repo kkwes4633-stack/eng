@@ -1,0 +1,101 @@
+全科学习台 · 上传到旧站（GitHub Pages）清单
+更新：2026-12-06 · 缓存版本 sw v45
+
+一、这次改了什么
+
+· 台名：「英语学习台」→「全科学习台」（浏览器标签、主屏幕图标、备份文件名都跟着变）
+  老存档里存过旧名字的，打开一次会自动改成新名字；你手动改过的名字不会被覆盖。
+· 外壳整体换成参考站（cn-math-taxonomy）的版式：
+  - 顶栏：浅色底 + 一条细线，左边笑脸 + 台名 + 孩子名，右边孩子切换
+  - 导航：药丸形胶囊，选中项浅青底深青字（原来的下划线取消了）
+  - 卡片：白底 + 1px 细灰线 + 14px 圆角 + 轻投影（原来的渐变、光效、立体阴影全去掉）
+  - 按钮：药丸形，统一 44px 高
+  - 五套皮肤（素雅青 / 奶油暖阳 / 薄荷儿童 / 樱花粉 / 夜间护眼）都保留，只换色相，版式统一
+· 功能一个没动：今日、课本、背单词、开口、读写、新概念、闯关、宝箱、成绩单全在，
+  记录还是存在本机同一份存档（存档键没变，老数据不会丢）。
+
+
+二、教材版本
+
+· 只有一套：人教版（小学到初中人教/统编版、高中数学人教 A 版 2019、英语人教 PEP 与 Go for it!）。
+· 代码里没有「换版本」的开关，数据里也没有版本字段，所以默认就是人教，这次没改这块。
+· 说明：源数据作者自己标注「未经一线教师审核」，个别章节名是作者自拟的单元标题，
+  不完全是课本目录原文。当练习用可以，别当教材标准答案。
+
+
+三、必须上传的文件（3 类）
+
+  data/course/               不用动   上一次已经传过就跳过（101 个 json，8.7MB）
+  index.html                 替换     学习台本体（新外壳 + 台名）
+  sw.js                      替换     离线缓存，版本号已改成 v45
+  manifest.json              替换     应用名称改成「全科学习台」
+
+  audio/ 如果之前传过就不用动（225 个英音 mp3 + 2 个教材例句）。
+
+  ⚠ 这次没改题库数据。如果上次已经把 data/course/ 传完了，这次只传 3 个文件就够了。
+
+
+四、上传顺序
+
+  先确认 data/course/ 在仓库里  →  再传 index.html、sw.js  →  最后 manifest.json
+
+  反过来的话，孩子那边可能先拿到新版页面、却找不到题库，会看到「课程清单没加载下来」。
+
+  具体：仓库首页 Add file → Upload files →
+    1) 确认 data/course/ 下有 index.json 和 100 个学科文件（有就跳过）
+    2) 传 index.html、sw.js
+    3) 最后传 manifest.json
+    每次拖完点绿色 Commit changes。
+
+
+五、文件放哪
+
+  eng/
+    index.html
+    sw.js
+    manifest.json
+    icon.png
+    demo.html
+    audio/…
+    data/
+      course/
+        index.json
+        math-1.json … math-14.json
+        chinese-1.json … chinese-14.json
+        english-3.json … english-16.json
+        science-1.json … science-6.json
+        morality-1.json … morality-9.json
+        physics-8.json … physics-15.json
+        chemistry-9.json … chemistry-14.json
+        biology-7.json … biology-14.json
+        history-7.json … history-14.json
+        geography-7.json … geography-14.json
+        politics-10.json … politics-16.json
+
+  data 必须和 index.html 同级，不要再套一层 eng/。
+
+
+六、Pages 设置不用改
+
+  Settings → Pages → Deploy from a branch → main → / (root)，跟以前一样。
+  上传完等 1 分钟，手机重开一次页面就是新版。
+
+
+七、传完怎么验证
+
+  1) 打开 https://你的用户名.github.io/eng/  → 左上角应该显示「全科学习台」
+  2) 顶栏是浅色底 + 细线，导航是药丸胶囊；点「今日」看进度卡是不是浅青底、深色字
+  3) 点「课本」→ 随便点一个知识点 →「开始练习」→ 做一题，答完能看到对错和解析
+  4) 点右上角笑脸换肤，五套皮肤都试一遍，确认没有看不清的字
+  5) 关掉网络再打开，刚才那个年级还能看（没点过的年级要联网才会下载）
+  6) 手机加到主屏幕后，名字显示「全科学习台」
+
+
+八、注意
+
+· 单文件最大 224KB（math-7.json），GitHub Pages 单文件上限 100MB，没问题。
+· 全部 11 个学科 8.7MB，不要一次性全下；按年级点才下载。
+· 改了 index.html 一定要同时把 sw.js 第一行的 v45 加 1，否则设备上还是旧缓存。
+· 如果手机上还是老样子：等 1 分钟 → 关掉页面重开 → 还不行就清一次站点数据（会清记录，
+  先导一份备份再清）。
+· 孩子原来的单词记录不会丢：存档键没变，课程记录只是存档里多了一个 course 字段。
