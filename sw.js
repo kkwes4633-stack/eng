@@ -1,5 +1,5 @@
 /* 全科学习台 · 离线缓存（改了页面就把 V 改一个数字，孩子那边会自动换新版） */
-const V = 'eng-pwa-v45';
+const V = 'eng-pwa-v47';
 const CORE = ['./', './index.html', './manifest.json', './icon.png', './audio/textbook-uk.mp3', './data/course/index.json'];
 /* 开口页 225 句英音真人音源：只缓存英音 */
 const TALK_AUDIO = (function(){
